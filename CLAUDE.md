@@ -15,6 +15,13 @@ Solo operator, iPad-first, no dev team. Ventures: Pecunia (marketing + energy), 
 2. Explore → Plan → Execute. Show the plan before executing anything destructive or external-facing (sending, posting, deleting).
 3. On end: update the project file's Current State section. Commit with message format `[project] what changed`.
 
+## Method
+- Non-trivial multi-step work: apply the `fable-method` loop.
+- Before presenting anything as done — yours or a subagent's — run a
+  `fable-judge` pass. A completion claim without a judge verdict is unverified.
+- `fable-loop` is vendored but on hold: do not invoke in Routines. See
+  Amendment 01 in /notes/tooling-decisions.md for the reversal condition.
+
 ## Hard rules
 - NEVER send outreach (email/SMS) without human approval during the first 60 days of any campaign. Draft → queue → wait.
 - NEVER make pricing commitments, guarantees, or contractual language in any drafted reply. Flag for human.
