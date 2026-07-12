@@ -24,7 +24,7 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
     cardClass = 'border-pine-mid/40 bg-pine-soft/60'
     statusEl = (
       <>
-        <div className="font-display text-base font-bold text-pine">Free</div>
+        <div className="text-base font-bold text-pine">Free</div>
         <div className="text-xs text-pine/60">Tap to start a load</div>
       </>
     )
@@ -56,7 +56,7 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
     statusEl = (
       <>
         <div
-          className={`font-display text-base font-bold ${overdue ? 'text-rose-700' : 'text-amber-700'}`}
+          className={`text-base font-bold ${overdue ? 'text-rose-700' : 'text-amber-700'}`}
         >
           Done · {mins}m ago
         </div>
@@ -72,7 +72,7 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
     <button
       data-testid={machine.id}
       onClick={onTap}
-      className={`anim-rise relative min-h-[104px] rounded-2xl border-2 p-3 text-left shadow-sm transition-all duration-200 active:scale-[0.96] ${cardClass} ${pulse} ${
+      className={`anim-rise relative min-h-[104px] rounded-2xl border p-3.5 text-left shadow-card transition-all duration-200 active:scale-[0.96] ${cardClass} ${pulse} ${
         mine ? 'ring-2 ring-pine ring-offset-1' : ''
       }`}
     >

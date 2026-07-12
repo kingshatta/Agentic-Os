@@ -64,7 +64,7 @@ export function MyLaundry(props: MyLaundryProps) {
         </div>
       )}
 
-      <h2 className="mt-4 text-base font-bold text-slate-800">My laundry</h2>
+      <h2 className="mt-5 font-display text-xl font-semibold text-slate-900">My laundry</h2>
       {myLoads.length === 0 ? (
         <div className="mt-3 rounded-2xl bg-white p-6 text-center text-slate-500 shadow-sm">
           <div className="text-3xl">🧺</div>

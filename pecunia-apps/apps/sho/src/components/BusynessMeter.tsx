@@ -11,13 +11,15 @@ export function BusynessMeter({ inUse, total }: { inUse: number; total: number }
 
   return (
     <section
-      className="anim-rise rounded-2xl bg-white p-4 shadow-sm ring-1 ring-pine/5"
+      className="anim-rise rounded-3xl bg-white p-5 shadow-card ring-1 ring-pine/5"
       aria-label="How busy is the Sho right now"
     >
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-sm text-slate-500">Right now</div>
-          <div className="font-display text-lg font-semibold text-slate-900">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+            Right now
+          </div>
+          <div className="mt-0.5 font-display text-xl font-semibold text-slate-900">
             {inUse} of {total} machines in use
           </div>
         </div>

@@ -151,22 +151,22 @@ export default function App() {
         aria-hidden
         className="pointer-events-none fixed inset-x-0 top-1/2 z-0 flex -translate-y-1/2 justify-center"
       >
-        <img src="brand/cho-yeh-logo.svg" alt="" className="w-[80%] max-w-sm opacity-[0.06]" />
+        <img src="brand/cho-yeh-emblem.svg" alt="" className="w-[88%] max-w-sm opacity-[0.06]" />
       </div>
       <Banners />
-      <header className="sticky top-0 z-40 bg-pine px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white shadow-lg shadow-pine/20">
+      <header className="sticky top-0 z-40 bg-gradient-to-b from-[#0a5c22] to-pine px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white shadow-lux">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <img
               src="brand/cho-yeh-logo-white.png"
               alt="Camp Cho-Yeh"
-              className="h-9 w-auto object-contain"
+              className="h-9 w-auto object-contain drop-shadow"
             />
             <div>
-              <h1 className="font-display text-lg font-extrabold leading-tight tracking-tight">
+              <h1 className="font-display text-xl font-semibold leading-tight tracking-tight">
                 The Sho
               </h1>
-              <div className="text-[10px] font-medium uppercase tracking-widest text-lime-200/80">
+              <div className="text-[9px] font-medium uppercase tracking-[0.25em] text-lime-200/80">
                 Nature That Nurtures
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function App() {
             <button
               key={loc.id}
               onClick={() => switchSide(loc.id)}
-              className={`relative z-10 rounded-lg py-1.5 font-display text-sm font-bold transition-colors duration-300 ${
+              className={`relative z-10 rounded-lg py-1.5 text-sm font-bold transition-colors duration-300 ${
                 side === loc.id ? 'text-pine' : 'text-lime-100/80'
               }`}
             >

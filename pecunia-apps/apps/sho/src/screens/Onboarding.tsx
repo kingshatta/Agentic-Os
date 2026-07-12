@@ -53,7 +53,7 @@ export function Onboarding({
             <button
               key={loc.id}
               onClick={() => setSide(loc.id)}
-              className={`rounded-2xl border-2 p-4 text-left font-display font-bold transition-all duration-200 active:scale-[0.97] ${
+              className={`rounded-2xl border-2 p-4 text-left font-bold transition-all duration-200 active:scale-[0.97] ${
                 side === loc.id
                   ? 'border-pine bg-pine text-white shadow-lg shadow-pine/20'
                   : 'border-slate-200 bg-white text-slate-700'
@@ -77,7 +77,7 @@ export function Onboarding({
       <button
         disabled={!ready}
         onClick={() => side && onDone(name.trim(), side)}
-        className="anim-rise stagger-5 mt-6 w-full rounded-2xl bg-pine py-4 font-display text-lg font-extrabold text-white shadow-xl shadow-pine/25 transition-all duration-200 active:scale-[0.98] disabled:opacity-40"
+        className="anim-rise stagger-5 mt-6 w-full rounded-2xl bg-pine py-4 text-lg font-extrabold text-white shadow-lux transition-all duration-200 active:scale-[0.98] disabled:opacity-40"
       >
         Let's go
       </button>

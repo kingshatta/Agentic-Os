@@ -131,7 +131,7 @@ export function Events(props: EventsProps) {
   return (
     <div className="px-4 pb-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-slate-800">Upcoming events</h2>
+        <h2 className="font-display text-xl font-semibold text-slate-900">Upcoming events</h2>
         <button
           onClick={() => setCreating(true)}
           className="rounded-full bg-pine px-4 py-2 text-sm font-bold text-white transition-transform active:scale-95"

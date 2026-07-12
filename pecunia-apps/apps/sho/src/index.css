@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/outfit';
+@import '@fontsource-variable/fraunces';
 
 /* Camp Cho-Yeh brand palette (from cho-yeh.org logo) */
 @theme {
@@ -8,7 +9,9 @@
   --color-pine-deep: #02300d; /* darker step for gradients */
   --color-pine-soft: #e8f1e4; /* light surface tint */
   --color-pine-faint: #f3f8f0; /* app background */
-  --font-display: 'Outfit Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif; /* editorial display face */
+  --shadow-lux: 0 10px 32px -12px rgba(0, 71, 18, 0.28), 0 2px 8px -2px rgba(0, 71, 18, 0.08);
+  --shadow-card: 0 4px 20px -8px rgba(0, 71, 18, 0.14);
 }
 
 html,

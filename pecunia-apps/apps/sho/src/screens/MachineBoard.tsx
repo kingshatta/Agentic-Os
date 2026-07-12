@@ -28,10 +28,12 @@ export function MachineBoard(props: MachineBoardProps) {
   const freeCount = (list: Machine[]) => list.filter((m) => loadFor(m) === null).length
 
   const section = (title: string, list: Machine[]) => (
-    <section className="mt-4">
-      <div className="mb-2 flex items-baseline justify-between">
-        <h2 className="font-display text-base font-bold text-slate-800">{title}</h2>
-        <span className="text-sm text-slate-500">{freeCount(list)} free</span>
+    <section className="mt-5">
+      <div className="mb-2.5 flex items-baseline justify-between">
+        <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-pine/70">
+          {title}
+        </h2>
+        <span className="text-sm font-medium text-slate-400">{freeCount(list)} free</span>
       </div>
       <div className="grid grid-cols-2 gap-3">
         {list.map((m) => (
