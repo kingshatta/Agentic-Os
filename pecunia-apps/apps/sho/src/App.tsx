@@ -146,6 +146,13 @@ export default function App() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-md bg-pine-faint pb-24">
+      {/* Cho-Yeh watermark behind everything */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-1/2 z-0 flex -translate-y-1/2 justify-center"
+      >
+        <img src="brand/cho-yeh-logo.svg" alt="" className="w-[80%] max-w-sm opacity-[0.06]" />
+      </div>
       <Banners />
       <header className="sticky top-0 z-40 bg-pine px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white shadow-lg shadow-pine/20">
         <div className="flex items-center justify-between">
@@ -190,7 +197,7 @@ export default function App() {
         </div>
       </header>
 
-      <main key={`${tab}-${side}`} className="anim-rise pt-4">
+      <main key={`${tab}-${side}`} className="anim-rise relative z-10 pt-4">
         {tab === 'machines' && (
           <MachineBoard
             machines={machines}
