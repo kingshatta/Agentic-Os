@@ -177,14 +177,6 @@ export class SupabaseAdapter implements DataAdapter {
     if (error) throw error
   }
 
-  async getBusynessHistory(location: LocationId): Promise<number[]> {
-    const { data, error } = await this.client.rpc('busyness_by_hour', {
-      p_location: location,
-    })
-    if (error) throw error
-    return (data as number[]) ?? new Array(24).fill(0)
-  }
-
   subscribe(cb: () => void): () => void {
     const channel = this.client
       .channel('sho-live')

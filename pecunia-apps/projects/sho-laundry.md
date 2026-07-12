@@ -8,7 +8,16 @@ Free PWA for Camp Cho-Yeh's two laundry rooms (Pines Sho, Timbers Sho). Live mac
 - Name-only identity, no login. Device UUID in localStorage.
 - Anyone can create events; creator can delete, anyone can report.
 - Backend: Supabase free tier. Hosting: GitHub Pages.
-- Machine counts are PLACEHOLDERS (4 washers + 4 dryers per sho) until Sheen confirms real counts.
+- 6 washers + 6 dryers per sho.
+- Busyness is LIVE-ONLY (current machines in use) — no historical "typically busy" strip.
+- Full Camp Cho-Yeh branding: official logo, greens #004712/#387c2b, slogan
+  "Nature That Nurtures", mission statement in onboarding/footer/poster.
 
 ## Current State
-App built at `apps/sho/` with full demo mode (LocalDemoAdapter) and SupabaseAdapter. Supabase schema, push edge function, deploy workflow, DEPLOY.md, and printable QR poster included. Verified end-to-end with Playwright in demo mode. NOT deployed — waiting on: (1) Sheen to create the standalone pecunia-apps repo (see MIGRATE.md), (2) real machine counts per sho, (3) Supabase project creation per DEPLOY.md, (4) explicit go-live approval.
+App built and branded at `apps/sho/`: official Cho-Yeh logo + brand greens, Outfit
+display font, animated onboarding/cards/sheets/banners (reduced-motion safe), 6+6
+machines per sho, live-only busyness meter. Demo mode + SupabaseAdapter, schema,
+push edge function, deploy workflow, DEPLOY.md, branded QR poster. 17-check
+Playwright e2e passes. NOT deployed — waiting on: (1) Sheen to create the standalone
+pecunia-apps repo (see MIGRATE.md), (2) Supabase project creation per DEPLOY.md,
+(3) explicit go-live approval.

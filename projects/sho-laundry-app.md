@@ -9,11 +9,11 @@ move to its own GitHub repo (the Claude session couldn't create repos with its
 current GitHub access).
 
 ## Current State
-Built and verified 2026-07-12. Frontend (Vite+React+TS PWA) passes a 14-check
-Playwright end-to-end run in demo mode; Supabase schema smoke-tested on a local
-Postgres 16 (displacement, permission guards, busyness aggregation all pass).
-Deploy workflow, DEPLOY.md (iPad, ~30 min, $0) and printable QR poster included.
+Built, branded, and verified 2026-07-12. Full Camp Cho-Yeh branding (official logo,
+greens #004712/#387c2b, "Nature That Nurtures", mission statement), animated UI,
+6 washers + 6 dryers per sho, live-only busyness meter (history strip removed per
+Sheen). 17-check Playwright e2e passes; Supabase schema smoke-tested on local
+Postgres 16. Deploy workflow, DEPLOY.md (iPad, ~30 min, $0), branded QR poster.
 
-Waiting on Sheen: (1) migrate pecunia-apps to its own public repo, (2) confirm
-real washer/dryer counts per sho (placeholder: 4+4 each), (3) run DEPLOY.md,
-(4) go-live approval. Nothing is deployed or public yet.
+Waiting on Sheen: (1) migrate pecunia-apps to its own public repo (MIGRATE.md),
+(2) run DEPLOY.md, (3) go-live approval. Nothing is deployed or public yet.

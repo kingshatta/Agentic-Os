@@ -8,7 +8,6 @@ import { StartLoadSheet } from '../components/StartLoadSheet'
 export interface MachineBoardProps {
   machines: Machine[]
   loads: Load[]
-  history: number[]
   now: number
   myDeviceId: string
   onStart: (machine: Machine, minutes: number) => void
@@ -17,7 +16,7 @@ export interface MachineBoardProps {
 }
 
 export function MachineBoard(props: MachineBoardProps) {
-  const { machines, loads, history, now, myDeviceId, onStart, onCollect, onAdjust } = props
+  const { machines, loads, now, myDeviceId, onStart, onCollect, onAdjust } = props
   const [openMachine, setOpenMachine] = useState<Machine | null>(null)
 
   const loadFor = (m: Machine): Load | null =>
@@ -31,7 +30,7 @@ export function MachineBoard(props: MachineBoardProps) {
   const section = (title: string, list: Machine[]) => (
     <section className="mt-4">
       <div className="mb-2 flex items-baseline justify-between">
-        <h2 className="text-base font-bold text-slate-800">{title}</h2>
+        <h2 className="font-display text-base font-bold text-slate-800">{title}</h2>
         <span className="text-sm text-slate-500">{freeCount(list)} free</span>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -51,7 +50,7 @@ export function MachineBoard(props: MachineBoardProps) {
 
   return (
     <div className="px-4 pb-6">
-      <BusynessMeter inUse={inUse} total={machines.length} history={history} />
+      <BusynessMeter inUse={inUse} total={machines.length} />
       {section('Washers', washers)}
       {section('Dryers', dryers)}
       {openMachine && (

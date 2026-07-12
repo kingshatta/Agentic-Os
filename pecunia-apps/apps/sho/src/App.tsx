@@ -45,7 +45,6 @@ export default function App() {
   const [loads, setLoads] = useState<Load[]>([])
   const [myLoads, setMyLoads] = useState<Load[]>([])
   const [events, setEvents] = useState<CampEvent[]>([])
-  const [history, setHistory] = useState<number[]>(new Array(24).fill(0))
   const [notifState, setNotifState] = useState<PushResult | 'unknown'>(
     'Notification' in window && Notification.permission === 'granted' ? 'granted' : 'unknown',
   )
@@ -53,21 +52,19 @@ export default function App() {
   const refresh = useCallback(async () => {
     if (!side) return
     try {
-      const [ms, pines, timbers, ls, mine, evs, hist] = await Promise.all([
+      const [ms, pines, timbers, ls, mine, evs] = await Promise.all([
         adapter.getMachines(side),
         adapter.getMachines('pines'),
         adapter.getMachines('timbers'),
         adapter.getActiveLoads(side),
         adapter.getMyLoads(deviceId),
         adapter.getEvents(),
-        adapter.getBusynessHistory(side),
       ])
       setMachines(ms)
       setAllMachines([...pines, ...timbers])
       setLoads(ls)
       setMyLoads(mine)
       setEvents(evs)
-      setHistory(hist)
     } catch (e) {
       console.warn('refresh failed', e)
     }
@@ -148,24 +145,43 @@ export default function App() {
   const sideName = LOCATIONS.find((l) => l.id === side)!.name
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md bg-teal-50/60 pb-24">
+    <div className="mx-auto min-h-dvh max-w-md bg-pine-faint pb-24">
       <Banners />
-      <header className="sticky top-0 z-40 bg-teal-700 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white shadow-md">
+      <header className="sticky top-0 z-40 bg-pine px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white shadow-lg shadow-pine/20">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-extrabold">🧺 The Sho</h1>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="brand/cho-yeh-logo-white.png"
+              alt="Camp Cho-Yeh"
+              className="h-9 w-auto object-contain"
+            />
+            <div>
+              <h1 className="font-display text-lg font-extrabold leading-tight tracking-tight">
+                The Sho
+              </h1>
+              <div className="text-[10px] font-medium uppercase tracking-widest text-lime-200/80">
+                Nature That Nurtures
+              </div>
+            </div>
+          </div>
           {isDemo() && (
             <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
               DEMO
             </span>
           )}
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-teal-800 p-1">
+        <div className="relative mt-2.5 grid grid-cols-2 rounded-xl bg-pine-deep/70 p-1">
+          <div
+            className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              side === 'timbers' ? 'translate-x-[calc(100%+4px)]' : ''
+            }`}
+          />
           {LOCATIONS.map((loc) => (
             <button
               key={loc.id}
               onClick={() => switchSide(loc.id)}
-              className={`rounded-lg py-1.5 text-sm font-bold transition ${
-                side === loc.id ? 'bg-white text-teal-800' : 'text-teal-100'
+              className={`relative z-10 rounded-lg py-1.5 font-display text-sm font-bold transition-colors duration-300 ${
+                side === loc.id ? 'text-pine' : 'text-lime-100/80'
               }`}
             >
               {loc.id === 'pines' ? '🌲' : '🪵'} {loc.name}
@@ -174,12 +190,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="pt-4">
+      <main key={`${tab}-${side}`} className="anim-rise pt-4">
         {tab === 'machines' && (
           <MachineBoard
             machines={machines}
             loads={loads}
-            history={history}
             now={now}
             myDeviceId={deviceId}
             onStart={async (machine, minutes) => {
@@ -260,19 +275,26 @@ export default function App() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`flex flex-col items-center gap-0.5 py-2 text-xs font-semibold ${
-                tab === t ? 'text-teal-700' : 'text-slate-400'
+              className={`flex flex-col items-center gap-0.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                tab === t ? 'text-pine' : 'text-slate-400'
               }`}
             >
-              <span className="text-xl">{icon}</span>
+              <span
+                className={`text-xl transition-transform duration-300 ${tab === t ? 'scale-110' : 'scale-100'}`}
+              >
+                {icon}
+              </span>
               {label}
             </button>
           ))}
         </div>
       </nav>
 
-      <div className="px-4 pt-6 text-center text-[10px] text-slate-400">
-        {sideName} · Free for Camp Cho-Yeh · machine timers are camper-entered estimates
+      <div className="px-4 pt-6 text-center text-[10px] leading-relaxed text-slate-400">
+        {sideName} · Camp Cho-Yeh — a place where Jesus Christ transforms lives through
+        meaningful relationships and outdoor adventures
+        <br />
+        Machine timers are camper-entered estimates
       </div>
     </div>
   )

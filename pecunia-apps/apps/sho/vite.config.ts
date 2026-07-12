@@ -15,15 +15,15 @@ export default defineConfig({
       filename: 'sw.ts',
       registerType: 'autoUpdate',
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
       },
       manifest: {
         name: 'The Sho — Camp Cho-Yeh Laundry',
         short_name: 'The Sho',
         description:
           'Live washer & dryer status for the Pines and Timbers Sho, plus camp events.',
-        theme_color: '#0f766e',
-        background_color: '#f0fdfa',
+        theme_color: '#004712',
+        background_color: '#f3f8f0',
         display: 'standalone',
         start_url: '.',
         scope: '.',

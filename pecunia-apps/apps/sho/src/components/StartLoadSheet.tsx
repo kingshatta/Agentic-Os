@@ -38,7 +38,7 @@ function MinutePicker({
             onClick={() => setMinutes(m)}
             className={`rounded-xl border-2 py-3 text-center font-bold ${
               minutes === m
-                ? 'border-teal-600 bg-teal-50 text-teal-700'
+                ? 'border-pine bg-pine-soft text-pine'
                 : 'border-slate-200 bg-white text-slate-700'
             }`}
           >
@@ -63,7 +63,7 @@ function MinutePicker({
       </div>
       <button
         onClick={() => onPick(minutes)}
-        className="w-full rounded-xl bg-teal-600 py-3.5 font-bold text-white active:bg-teal-700"
+        className="w-full rounded-xl bg-pine py-3.5 font-bold text-white transition-colors active:bg-pine-deep"
       >
         {confirmLabel}
       </button>
@@ -121,7 +121,7 @@ export function StartLoadSheet(props: StartLoadSheetProps) {
         </div>
         <button
           onClick={() => onCollect(load)}
-          className="mb-2 w-full rounded-xl bg-teal-600 py-3.5 font-bold text-white active:bg-teal-700"
+          className="mb-2 w-full rounded-xl bg-pine py-3.5 font-bold text-white transition-colors active:bg-pine-deep"
         >
           I took my laundry out ✅
         </button>

@@ -81,7 +81,7 @@ function CreateEventSheet({
               onClick={() => setEventSide(s)}
               className={`rounded-xl border-2 px-2 py-2 text-sm font-bold ${
                 eventSide === s
-                  ? 'border-teal-600 bg-teal-50 text-teal-700'
+                  ? 'border-pine bg-pine-soft text-pine'
                   : 'border-slate-200 text-slate-600'
               }`}
             >
@@ -113,7 +113,7 @@ function CreateEventSheet({
               startsAt: new Date(when).toISOString(),
             })
           }
-          className="w-full rounded-xl bg-teal-600 py-3.5 font-bold text-white disabled:opacity-40"
+          className="w-full rounded-xl bg-pine py-3.5 font-bold text-white transition-all disabled:opacity-40"
         >
           Post event + notify camp
         </button>
@@ -134,7 +134,7 @@ export function Events(props: EventsProps) {
         <h2 className="text-base font-bold text-slate-800">Upcoming events</h2>
         <button
           onClick={() => setCreating(true)}
-          className="rounded-full bg-teal-600 px-4 py-2 text-sm font-bold text-white active:bg-teal-700"
+          className="rounded-full bg-pine px-4 py-2 text-sm font-bold text-white transition-transform active:scale-95"
         >
           + New event
         </button>
@@ -156,7 +156,7 @@ export function Events(props: EventsProps) {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="font-bold text-slate-900">{e.title}</div>
-                <div className="mt-0.5 text-sm font-semibold text-teal-700">
+                <div className="mt-0.5 text-sm font-semibold text-pine">
                   {formatEventTime(e.startsAt, now)} · {e.place}
                 </div>
               </div>

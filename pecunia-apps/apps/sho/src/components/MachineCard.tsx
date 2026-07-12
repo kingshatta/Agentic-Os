@@ -18,13 +18,14 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
   const status = load ? derivedStatus(load, now) : null
 
   let cardClass = 'border-slate-200 bg-white'
+  let pulse = ''
   let statusEl: ReactNode
   if (!load || status === 'collected' || status === 'displaced') {
-    cardClass = 'border-emerald-300 bg-emerald-50'
+    cardClass = 'border-pine-mid/40 bg-pine-soft/60'
     statusEl = (
       <>
-        <div className="text-base font-bold text-emerald-700">Free</div>
-        <div className="text-xs text-emerald-700/70">Tap to start a load</div>
+        <div className="font-display text-base font-bold text-pine">Free</div>
+        <div className="text-xs text-pine/60">Tap to start a load</div>
       </>
     )
   } else if (status === 'running') {
@@ -39,7 +40,10 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
         </div>
         <div className="truncate text-xs text-slate-500">{load!.ownerName}</div>
         <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-100">
-          <div className="h-full rounded-full bg-sky-500" style={{ width: `${pct}%` }} />
+          <div
+            className="h-full rounded-full bg-sky-500 transition-[width] duration-1000 ease-linear"
+            style={{ width: `${pct}%` }}
+          />
         </div>
       </>
     )
@@ -48,9 +52,12 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
     const mins = minutesSince(load!.endsAt, now)
     const overdue = mins >= GRACE_MINUTES
     cardClass = overdue ? 'border-rose-300 bg-rose-50' : 'border-amber-300 bg-amber-50'
+    pulse = 'anim-pulse-soft'
     statusEl = (
       <>
-        <div className={`text-base font-bold ${overdue ? 'text-rose-700' : 'text-amber-700'}`}>
+        <div
+          className={`font-display text-base font-bold ${overdue ? 'text-rose-700' : 'text-amber-700'}`}
+        >
           Done · {mins}m ago
         </div>
         <div className="truncate text-xs text-slate-500">
@@ -65,8 +72,8 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
     <button
       data-testid={machine.id}
       onClick={onTap}
-      className={`relative min-h-[104px] rounded-2xl border-2 p-3 text-left shadow-sm transition active:scale-[0.98] ${cardClass} ${
-        mine ? 'ring-2 ring-teal-600 ring-offset-1' : ''
+      className={`anim-rise relative min-h-[104px] rounded-2xl border-2 p-3 text-left shadow-sm transition-all duration-200 active:scale-[0.96] ${cardClass} ${pulse} ${
+        mine ? 'ring-2 ring-pine ring-offset-1' : ''
       }`}
     >
       <div className="flex items-center justify-between">
@@ -74,7 +81,7 @@ export function MachineCard({ machine, load, now, myDeviceId, onTap }: MachineCa
           {icon} {kindLabel} {machine.number}
         </span>
         {mine && (
-          <span className="rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">
+          <span className="rounded-full bg-pine px-2 py-0.5 text-[10px] font-bold text-white">
             YOU
           </span>
         )}

@@ -51,7 +51,7 @@ export function MyLaundry(props: MyLaundryProps) {
           </div>
           <button
             onClick={onEnableNotifications}
-            className="mt-3 w-full rounded-xl bg-teal-600 py-3 font-bold text-white active:bg-teal-700"
+            className="mt-3 w-full rounded-xl bg-pine py-3 font-bold text-white transition-colors active:bg-pine-deep"
           >
             Turn on notifications
           </button>

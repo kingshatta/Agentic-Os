@@ -7,8 +7,8 @@ Everything below is free tier. Do the steps in order. Where you see
 - The `pecunia-apps` folder has been migrated to its own **public** GitHub repo
   (see MIGRATE.md at the repo root). Public is required for free GitHub Pages —
   there are no secrets anywhere in this repo, so public is safe.
-- ✏️ Confirm the real machine counts in each sho. The app currently assumes
-  **4 washers + 4 dryers per sho** (placeholder!). If that's wrong, update BOTH:
+- The app is set up for **6 washers + 6 dryers per sho**. If that ever changes,
+  update BOTH:
   - `apps/sho/supabase/schema.sql` — the seed block near the top
   - `apps/sho/src/adapters/LocalDemoAdapter.ts` — `MACHINE_COUNTS` (demo mode only)
 - Label the physical machines with numbers matching the app (Washer 1, 2, … Dryer 1, 2, …).

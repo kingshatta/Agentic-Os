@@ -2,11 +2,11 @@
 -- The Sho — Supabase schema. Paste this whole file into the
 -- Supabase SQL Editor and click Run. Safe to run more than once.
 --
--- >>> BEFORE RUNNING, EDIT TWO THINGS: <<<
--- 1. The machine seed block near the top if the real counts
---    aren't 4 washers + 4 dryers per sho.
--- 2. YOUR-PROJECT-REF in the cron job at the very bottom
---    (find it in Project Settings → General → Reference ID).
+-- >>> BEFORE RUNNING, EDIT ONE THING: <<<
+-- YOUR-PROJECT-REF in the cron job at the very bottom
+-- (find it in Project Settings → General → Reference ID).
+-- Machine seed below is 6 washers + 6 dryers per sho; adjust the
+-- generate_series(1, 6) only if the real counts ever change.
 -- ============================================================
 
 create extension if not exists pg_cron;
@@ -21,14 +21,13 @@ create table if not exists machines (
   number int not null
 );
 
--- PLACEHOLDER SEED: 4 washers + 4 dryers per sho. Adjust the
--- generate_series(1, N) per location/kind below to match reality,
--- and make sure the physical machines are labeled with the same numbers.
+-- 6 washers + 6 dryers per sho. Make sure the physical machines are
+-- labeled with the same numbers the app shows.
 insert into machines (id, location, kind, number)
 select l.loc || '-' || k.kind || '-' || n, l.loc, k.kind, n
 from (values ('pines'), ('timbers')) as l(loc),
      (values ('washer'), ('dryer')) as k(kind),
-     generate_series(1, 4) as n
+     generate_series(1, 6) as n
 on conflict (id) do nothing;
 
 create table if not exists loads (
@@ -205,33 +204,6 @@ language sql security definer set search_path = public as $$
       side = excluded.side,
       owner_name = excluded.owner_name,
       updated_at = now();
-$$;
-
--- Planet-Fitness-style history: for each hour of day, the average share
--- of this sho's machines that were occupied over the last 30 days.
-create or replace function busyness_by_hour(p_location text)
-returns double precision[]
-language sql stable security definer set search_path = public as $$
-  with mc as (
-    select greatest(count(*), 1)::float as c from machines where location = p_location
-  ),
-  recent as (
-    select * from loads
-    where location = p_location and started_at > now() - interval '30 days'
-  ),
-  d as (
-    select greatest(count(distinct started_at::date), 1)::float as n from recent
-  ),
-  usage as (
-    select extract(hour from g)::int as h, count(*)::float as busy
-    from recent l,
-         lateral generate_series(date_trunc('hour', l.started_at), l.ends_at, interval '1 hour') g
-    group by 1
-  )
-  select array_agg(least(1.0, coalesce(u.busy, 0) / (mc.c * d.n)) order by hs.h)
-  from generate_series(0, 23) as hs(h)
-  left join usage u on u.h = hs.h
-  cross join mc cross join d;
 $$;
 
 -- ---------- notification tick ----------

@@ -3,10 +3,10 @@ import type { CampEvent, Load, LocationId, Machine, MachineKind } from '../lib/t
 
 const STATE_KEY = 'sho_demo_state'
 
-/** PLACEHOLDER machine counts — mirror of supabase/schema.sql seeds. */
+/** 6 washers + 6 dryers per sho — mirror of supabase/schema.sql seeds. */
 const MACHINE_COUNTS: Record<LocationId, Record<MachineKind, number>> = {
-  pines: { washer: 4, dryer: 4 },
-  timbers: { washer: 4, dryer: 4 },
+  pines: { washer: 6, dryer: 6 },
+  timbers: { washer: 6, dryer: 6 },
 }
 
 interface DemoState {
@@ -52,10 +52,12 @@ function seedState(): DemoState {
       // Pines: one washer mid-cycle, one washer long-done (overdue), one dryer running
       demoLoad('pines-washer-2', 'pines', 'Maddie', -18, 14),
       demoLoad('pines-washer-3', 'pines', 'Jake', -55, -22),
+      demoLoad('pines-washer-5', 'pines', 'Noah', -8, 24),
       demoLoad('pines-dryer-1', 'pines', 'Carlos', -20, 35),
-      // Timbers: a washer about to finish and a dryer just done
+      // Timbers: a washer about to finish, a dryer just done, a dryer mid-cycle
       demoLoad('timbers-washer-1', 'timbers', 'Priya', -28, 3),
       demoLoad('timbers-dryer-2', 'timbers', 'Sam', -62, -4),
+      demoLoad('timbers-dryer-5', 'timbers', 'Ava', -15, 41),
     ],
     events: [
       {
@@ -72,12 +74,6 @@ function seedState(): DemoState {
       },
     ],
   }
-}
-
-/** Typical-busyness curves (0..1 per hour of day) for the demo. */
-const DEMO_HISTORY: Record<LocationId, number[]> = {
-  pines: [0.05, 0, 0, 0, 0, 0.05, 0.15, 0.3, 0.45, 0.5, 0.6, 0.55, 0.5, 0.6, 0.75, 0.9, 0.95, 0.85, 0.7, 0.6, 0.5, 0.35, 0.2, 0.1],
-  timbers: [0.05, 0, 0, 0, 0, 0.05, 0.1, 0.25, 0.4, 0.55, 0.65, 0.6, 0.45, 0.5, 0.65, 0.8, 0.9, 0.95, 0.8, 0.65, 0.45, 0.3, 0.15, 0.1],
 }
 
 export class LocalDemoAdapter implements DataAdapter {
@@ -217,10 +213,6 @@ export class LocalDemoAdapter implements DataAdapter {
       e.reports += 1
       this.save(state)
     }
-  }
-
-  async getBusynessHistory(location: LocationId): Promise<number[]> {
-    return DEMO_HISTORY[location]
   }
 
   subscribe(cb: () => void): () => void {

@@ -18,7 +18,7 @@ export function Banners() {
         <button
           key={b.id}
           onClick={() => dismissBanner(b.id)}
-          className={`pointer-events-auto w-full max-w-md rounded-2xl border-2 p-3 text-left shadow-lg ${TONE[b.tone]}`}
+          className={`anim-drop pointer-events-auto w-full max-w-md rounded-2xl border-2 p-3 text-left shadow-lg ${TONE[b.tone]}`}
         >
           <div className="font-bold">{b.title}</div>
           {b.body && <div className="text-sm opacity-90">{b.body}</div>}

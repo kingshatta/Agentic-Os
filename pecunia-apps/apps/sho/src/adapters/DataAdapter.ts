@@ -47,12 +47,6 @@ export interface DataAdapter {
   deleteEvent(eventId: string, deviceId: string): Promise<void>
   reportEvent(eventId: string): Promise<void>
 
-  /**
-   * Typical busyness per hour of day (24 values, 0..1), Planet Fitness
-   * style, derived from load history.
-   */
-  getBusynessHistory(location: LocationId): Promise<number[]>
-
   /** Fires cb whenever machine/load/event data may have changed. */
   subscribe(cb: () => void): () => void
 
